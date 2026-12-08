@@ -188,9 +188,18 @@ Real problems met while building the project:
   never even tried to open it. Opening the transaction file **first** fixed
   it. The root cause inside GnuCOBOL 3.1.2 was not confirmed; the fix is
   covered by TC01.
+* **Works on one compiler version, fails on another.** All tests passed
+  locally with GnuCOBOL 3.1.2 but failed in GitHub Actions with 3.2: the
+  report showed 0 posted transactions and the reconciliation failed (RC 8).
+  `cat -A` on the journal showed NUL bytes at the end of each record:
+  `INITIALIZE JRN-RECORD` does not touch `FILLER`, so the filler kept
+  low-values. GnuCOBOL 3.2 validates LINE SEQUENTIAL data on read and
+  refused those records. Fix: `MOVE SPACES TO JRN-RECORD` before filling the
+  fields. Lesson: initialise the whole record area, and run the tests on
+  the target compiler version (the CI now does this on every push).
 * **Trailing blanks.** LINE SEQUENTIAL output drops trailing spaces, so a
   master file copied unchanged is not byte-identical to its input. TC05
-  compares with `diff -Z` (ignore trailing white space).
+  strips trailing blanks before comparing.
 * **Diagnosing a failed step.** Every program displays its record counts
   and, on abort, a reason and file status. Running a program with
   `COB_SET_TRACE=Y` after compiling with `-ftraceall` prints every paragraph

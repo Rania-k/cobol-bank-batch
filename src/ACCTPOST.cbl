@@ -148,7 +148,7 @@
                COMPUTE WS-NEW-BAL = ACCT-BAL - TXN-AMOUNT
            END-IF
            MOVE WS-NEW-BAL TO ACCT-BAL
-           INITIALIZE JRN-RECORD
+           MOVE SPACES TO JRN-RECORD
            MOVE TXN-ACCT   TO JRN-ACCT
            MOVE TXN-ID     TO JRN-TXN-ID
            MOVE TXN-DATE   TO JRN-DATE

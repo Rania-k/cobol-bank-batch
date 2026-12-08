@@ -50,7 +50,8 @@ echo "TC05 empty input file"
 rc=$(run tc05 "$T/data/empty_transactions.dat" "$ROOT/data/accounts.dat")
 check "job ends with MAXCC=0"                    '[ "$rc" = 0 ]'
 check "master copied unchanged (ignoring trailing blanks)" \
-  "diff -qZ '$ROOT/data/accounts.dat' '$OUT/tc05/accounts_new.dat' >/dev/null"
+  "diff -q <(sed 's/ *\$//' '$ROOT/data/accounts.dat') \
+           <(sed 's/ *\$//' '$OUT/tc05/accounts_new.dat') >/dev/null"
 check "reconciliation OK" "grep -q 'RECONCILIATION: OK' '$OUT/tc05/daily_report.txt'"
 
 echo "TC06 account master out of sequence"
