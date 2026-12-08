@@ -1,0 +1,51 @@
+DAILY TRANSACTION POSTING RUN                               BATCH DATE: 20261208
+--------------------------------------------------------------------------------
+POSTED TRANSACTIONS
+ACCOUNT     TXN ID    DATE        TYPE              AMOUNT CUR     NEW BALANCE
+--------------------------------------------------------------------------------
+1000000001  T0000001  2026-12-07  DEPOSIT            500.00 EUR       3,000.00
+1000000001  T0000002  2026-12-08  WITHDRAWAL       1,200.00 EUR       1,800.00
+              DEPOSITS          500.00    WITHDRAWALS        1,200.00 EUR
+
+1000000002  T0000004  2026-12-07  DEPOSIT             75.50 EUR         225.50
+              DEPOSITS           75.50    WITHDRAWALS            0.00 EUR
+
+1000000003  T0000005  2026-12-08  DEPOSIT          2,500.00 USD      12,500.00
+1000000003  T0000006  2026-12-08  WITHDRAWAL         750.25 USD      11,749.75
+              DEPOSITS        2,500.00    WITHDRAWALS          750.25 USD
+
+1000000005  T0000008  2026-12-08  DEPOSIT     12,500,000.00 VND  62,500,000.00
+              DEPOSITS   12,500,000.00    WITHDRAWALS            0.00 VND
+
+1000000006  T0000011  2026-12-06  DEPOSIT            300.00 USD         300.00
+1000000006  T0000020  2026-12-08  WITHDRAWAL         120.00 USD         180.00
+              DEPOSITS          300.00    WITHDRAWALS          120.00 USD
+
+--------------------------------------------------------------------------------
+REJECTED TRANSACTIONS
+  STEP      CODE  TXN ID    ACCOUNT     REASON
+--------------------------------------------------------------------------------
+  TXNVALID  V001            1000000001  MISSING TRANSACTION ID
+  TXNVALID  V002  T0000013  10000A0001  ACCOUNT NUMBER NOT NUMERIC
+  TXNVALID  V003  T0000014  1000000001  INVALID TRANSACTION TYPE
+  TXNVALID  V004  T0000015  1000000001  AMOUNT NOT NUMERIC
+  TXNVALID  V005  T0000016  1000000001  AMOUNT MUST BE GREATER THAN ZERO
+  TXNVALID  V006  T0000017  1000000001  INVALID TRANSACTION DATE
+  TXNVALID  V007  T0000018  1000000001  FUTURE-DATED TRANSACTION
+  TXNVALID  V008  T0000019  1000000001  UNSUPPORTED CURRENCY
+  ACCTPOST  P004  T0000003  1000000002  INSUFFICIENT FUNDS
+  ACCTPOST  P002  T0000007  1000000004  ACCOUNT IS CLOSED
+  ACCTPOST  P003  T0000009  1000000005  CURRENCY DIFFERS FROM ACCOUNT
+  ACCTPOST  P001  T0000010  1000000099  ACCOUNT NOT FOUND ON MASTER
+--------------------------------------------------------------------------------
+TOTALS BY CURRENCY
+  EUR        3 POSTED   DEP:            575.50   WDL:          1,200.00
+  USD        4 POSTED   DEP:          2,800.00   WDL:            870.25
+  VND        1 POSTED   DEP:     12,500,000.00   WDL:              0.00
+--------------------------------------------------------------------------------
+CONTROL TOTALS
+  RECORDS IN (TXNIN)                         20
+  POSTED                                      8
+  REJECTED BY VALIDATION (V)                  8
+  REJECTED BY POSTING (P)                     4
+RECONCILIATION: OK  (IN = POSTED + REJECTED)
