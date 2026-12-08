@@ -12,8 +12,6 @@ with every day: fixed-length record layouts in copybooks, file status
 handling, a sort step, a sequential master-file update, control breaks,
 return codes, a JCL-style job, a design document and automated tests.
 
-*Résumé en français [plus bas](#résumé-en-français).*
-
 ## What it does
 
 ```
@@ -100,27 +98,3 @@ push. Problems I met and how I diagnosed them are in the
 [troubleshooting notes](docs/DESIGN.md#7-troubleshooting-notes).
 
 ---
-
-## Résumé en français
-
-**Traitement batch bancaire en COBOL** : un petit projet d'apprentissage,
-exécutable avec GnuCOBOL, qui reproduit une chaîne batch de type mainframe.
-
-* **TXNVALID** contrôle chaque transaction (8 règles : identifiant, compte,
-  type, montant, date, devise) et écrit les rejets avec un code motif.
-* **TXNSORT** trie les transactions valides par compte, date et identifiant.
-* **ACCTPOST** met à jour le fichier maître des comptes (algorithme de
-  rapprochement séquentiel « balance line ») et rejette les comptes inconnus
-  ou clôturés, les devises incohérentes et les découverts.
-* **DAILYRPT** édite un état de 80 colonnes avec ruptures par compte, totaux
-  par devise, liste des rejets et un **contrôle de cohérence** :
-  enregistrements lus = enregistrements traités + rejetés.
-
-Le projet comprend des copybooks, la gestion des *file status* et des codes
-retour, un script d'enchaînement inspiré du JCL (plus un exemple de JCL z/OS),
-un **document de conception** ([docs/DESIGN.md](docs/DESIGN.md), en anglais)
-et **28 tests automatisés** (`make test`).
-
-## License
-
-MIT
